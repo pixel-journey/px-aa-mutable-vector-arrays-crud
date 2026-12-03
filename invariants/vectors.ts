@@ -121,3 +121,8 @@ export function len(map: AttrMap, key: string): number {
   const row = map[key];
   return row ? row.value.length : 0;
 }
+
+/** Pushes still allowed under MAX_VEC_LEN. Missing key is a full empty vector. */
+export function slotsLeft(map: AttrMap, key: string): number {
+  return MAX_VEC_LEN - len(map, key);
+}
