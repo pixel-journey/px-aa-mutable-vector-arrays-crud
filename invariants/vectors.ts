@@ -126,3 +126,8 @@ export function len(map: AttrMap, key: string): number {
 export function slotsLeft(map: AttrMap, key: string): number {
   return MAX_VEC_LEN - len(map, key);
 }
+
+/** True when the vector is at MAX_VEC_LEN. Missing key is not full. */
+export function isFull(map: AttrMap, key: string): boolean {
+  return slotsLeft(map, key) === 0;
+}
